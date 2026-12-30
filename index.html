@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sa-new-era-lock">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apuntes Uni</title>
+    <title>Salud Activa — New Era | Nos hemos mudado</title>
     <link rel="icon" href="salud_activa_app.ico" type="image/x-icon">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,201 +12,838 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
     <!-- CSS Personalizado -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles_index.css">
+    <link rel="stylesheet" href="css/venus_customizer.css">
+    <!-- Overlay permanente de migración: solo para el sitio anterior -->
+    <style id="sa-new-era-styles">
+        html.sa-new-era-lock, html.sa-new-era-lock body {
+            overflow: hidden !important;
+            overscroll-behavior: none;
+        }
+        #sa-new-era-legacy[inert] { pointer-events: none !important; user-select: none; }
+        #sa-new-era {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 2147483647;
+            width: 100% !important;
+            max-width: none !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box;
+            border: 0 !important;
+            border-radius: 0 !important;
+            color: #f8f6ff;
+            color-scheme: dark;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, rgba(16,20,43,.87), rgba(24,29,61,.83) 52%, rgba(15,26,47,.88));
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            isolation: isolate;
+        }
+        #sa-new-era[open] { display: block !important; }
+        #sa-new-era::backdrop { background: rgba(11,15,34,.45); backdrop-filter: blur(16px); }
+        #sa-new-era *, #sa-new-era *::before, #sa-new-era *::after { box-sizing: border-box; }
+        #sa-new-era .ne-shell {
+            position: relative;
+            min-height: 100%;
+            padding: clamp(22px, 4vw, 60px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 13% 75%, rgba(142,84,246,.29), transparent 36%),
+                radial-gradient(ellipse at 88% 27%, rgba(69,168,223,.19), transparent 38%),
+                radial-gradient(ellipse at 61% 88%, rgba(69,82,211,.20), transparent 40%);
+        }
+        #sa-new-era .ne-stars { position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: .52; background-image:
+            radial-gradient(circle, rgba(226,233,255,.85) 1px, transparent 1.8px),
+            radial-gradient(circle, rgba(193,157,255,.75) .8px, transparent 1.6px),
+            radial-gradient(circle, rgba(164,225,255,.58) .7px, transparent 1.5px);
+            background-size: 139px 151px, 197px 183px, 101px 113px;
+            background-position: 28px 46px, 69px 19px, 14px 85px;
+            animation: ne-stars-drift 32s linear infinite alternate;
+        }
+        #sa-new-era .ne-header, #sa-new-era .ne-footer {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            width: min(1180px, 100%); margin-inline: auto; position: relative; z-index: 2;
+        }
+        #sa-new-era .ne-brand { display: flex; align-items: center; gap: 12px; font-size: clamp(14px, 1.8vw, 20px); font-weight: 800; letter-spacing: -.035em; }
+        #sa-new-era .ne-brand span { color: #b5c9ff; }
+        #sa-new-era .ne-logo { display: grid; grid-template-columns: repeat(2, 10px); gap: 4px; filter: drop-shadow(0 0 9px #9372ef88); }
+        #sa-new-era .ne-logo i { width: 10px; height: 10px; border-radius: 50%; background: #a5a0ff; }
+        #sa-new-era .ne-logo i:nth-child(2) { background: #75c8fe; }
+        #sa-new-era .ne-logo i:nth-child(3) { background: #7ba1f8; }
+        #sa-new-era .ne-logo i:nth-child(4) { background: #d18af7; }
+        #sa-new-era .ne-status { display: flex; align-items: center; gap: 8px; color: #e0d9ff; font-size: 12px; font-weight: 650; border: 1px solid #b6a1ff50; border-radius: 50px; padding: 8px 13px; background: #a58cff15; }
+        #sa-new-era .ne-status::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #a2e8d6; box-shadow: 0 0 12px #a2e8d6; }
+        #sa-new-era .ne-stage { position: relative; z-index: 1; width: min(1180px, 100%); margin: auto; display: grid; grid-template-columns: minmax(260px, .92fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 5vw, 80px); min-height: 440px; }
+        #sa-new-era .ne-visual { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 10%; isolation: isolate; }
+        #sa-new-era .ne-visual::before { content: ""; position: absolute; z-index: -2; inset: -10%; border-radius: 50%; background: radial-gradient(circle at 49% 52%, #bb82fa28, #7160f218 44%, transparent 68%); filter: blur(20px); }
+        #sa-new-era .ne-orbit { position: absolute; z-index: -1; width: 114%; height: 66%; border: 1.5px solid #c1b0ff99; border-radius: 50%; box-shadow: 0 0 20px #a277fd28, inset 0 0 20px #a277fd20; transform: rotate(-24deg); }
+        #sa-new-era .ne-orbit--second { width: 99%; height: 75%; transform: rotate(37deg); border-color: #6fc9ff65; }
+        #sa-new-era .ne-orbit::before, #sa-new-era .ne-orbit::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #f3eaff; box-shadow: 0 0 15px #b197ff, 0 0 4px white; }
+        #sa-new-era .ne-orbit::before { left: 13%; top: 15%; }
+        #sa-new-era .ne-orbit::after { right: 6%; bottom: 23%; width: 5px; height: 5px; }
+        #sa-new-era .ne-orbit--second::before { left: 9%; top: 73%; background: #9ae4ff; box-shadow: 0 0 13px #68d7ff; }
+        #sa-new-era .ne-avatar { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 79%; border-radius: 48% 52% 52% 48% / 49% 47% 53% 51%; overflow: hidden; background: radial-gradient(ellipse at 24% 17%, #e9d8ffbd, transparent 35%), radial-gradient(ellipse at 84% 78%, #62d9ed75, transparent 51%), linear-gradient(135deg, #8d62ce99, #242b5c 53%, #315f8c); border: 1.5px solid #ded2ffbc; box-shadow: 0 0 45px #9286ff65, 0 0 95px #6556d52e, inset 0 0 38px #ded4ff4d; animation: ne-float 6s ease-in-out infinite; }
+        #sa-new-era .ne-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+        #sa-new-era .ne-avatar img[hidden] { display: none !important; }
+        #sa-new-era .ne-avatar-fallback { font-size: clamp(54px, 11vw, 116px); font-weight: 500; color: #f8eaff; text-shadow: 0 0 30px #d6a3ff; line-height: 1; }
+        #sa-new-era .ne-avatar-label { position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); padding: 7px 18px; border: 1px solid #c5c2ff65; border-radius: 24px; color: white; background: #171b3abf; box-shadow: 0 4px 14px #080a223e; font-size: 13px; font-weight: 750; white-space: nowrap; }
+        #sa-new-era .ne-copy { position: relative; min-width: 0; padding: clamp(24px, 3.5vw, 44px); border: 1px solid #b6b8ff3d; border-radius: 46px 36px 52px 34px / 38px 48px 36px 45px; background: linear-gradient(138deg, rgba(98,86,158,.22), rgba(23,24,55,.53) 57%, rgba(45,74,112,.26)); box-shadow: 0 25px 70px #0b0d2142, inset 0 1px 2px #dedaff30, inset 0 -1px 1px #c4ddff19; }
+        #sa-new-era .ne-eyebrow { margin: 0 0 12px; color: #d2c3ff; font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+        #sa-new-era .ne-title { margin: 0; font-size: clamp(37px, 5.7vw, 80px); font-weight: 800; letter-spacing: -.072em; line-height: .99; color: #f9f7ff; overflow-wrap: anywhere; }
+        #sa-new-era .ne-title span { display: block; margin-top: 9px; background: linear-gradient(105deg, #d5adff 4%, #9e88fc 47%, #7ccffa 95%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #b9a8ff; padding-bottom: .08em; }
+        #sa-new-era .ne-lead { margin: 21px 0 0; font-size: clamp(18px, 2.15vw, 27px); font-weight: 750; line-height: 1.25; letter-spacing: -.035em; }
+        #sa-new-era .ne-copy p.ne-message { margin: 12px 0 0; font-size: clamp(14px, 1.5vw, 16px); color: #e0e0f2; line-height: 1.65; }
+        #sa-new-era .ne-copy p.ne-note { margin: 12px 0 0; font-size: 13px; color: #bcc4e3; line-height: 1.6; }
+        #sa-new-era .ne-destination { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #c9d4f8; font-weight: 650; margin-top: 13px; overflow-wrap: anywhere; }
+        #sa-new-era .ne-cta { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 57px; margin-top: 26px; padding: 16px 18px; border: 1px solid #e1d0ffab; border-radius: 36px; background: linear-gradient(115deg, #a681ec, #8d78ef 46%, #70c9f0); color: #14142e !important; font-size: clamp(14px, 1.8vw, 17px); font-weight: 850; line-height: 1.3; text-decoration: none !important; text-align: center; box-shadow: 0 10px 28px #8d70e553, inset 0 1px 2px #fff9; transition: transform .2s ease, filter .2s ease; }
+        #sa-new-era .ne-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        #sa-new-era .ne-cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+        #sa-new-era .ne-cta .ne-arrow { font-size: 23px; line-height: 1; }
+        #sa-new-era .ne-footer { justify-content: center; flex-wrap: wrap; gap: 9px 19px; color: #c2c5df; font-size: 12px; line-height: 1.5; text-align: center; }
+        #sa-new-era .ne-footer strong { color: #e3d4ff; font-weight: 700; }
+        #sa-new-era .ne-footer .ne-dot { width: 4px; height: 4px; border-radius: 50%; background: #b4a9e9; }
+        @keyframes ne-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+        @keyframes ne-stars-drift { from { background-position: 28px 46px, 69px 19px, 14px 85px; } to { background-position: 52px 24px, 31px 44px, 40px 108px; } }
+        @media (max-width: 760px) {
+            #sa-new-era .ne-shell { padding: 20px 18px 24px; gap: 17px; }
+            #sa-new-era .ne-stage { display: flex; flex-direction: column; gap: 8px; min-height: 0; width: min(100%, 510px); }
+            #sa-new-era .ne-visual { width: min(66vw, 260px); min-height: 0; padding: 6%; }
+            #sa-new-era .ne-avatar { width: 84%; }
+            #sa-new-era .ne-avatar-label { bottom: 1%; }
+            #sa-new-era .ne-copy { width: 100%; padding: 24px 23px; border-radius: 35px 28px 38px 29px; }
+            #sa-new-era .ne-title { font-size: clamp(35px, 10vw, 56px); }
+            #sa-new-era .ne-lead { margin-top: 15px; }
+            #sa-new-era .ne-cta { margin-top: 20px; }
+            #sa-new-era .ne-footer { font-size: 11px; }
+            #sa-new-era .ne-status { font-size: 10px; padding: 7px 9px; }
+        }
+        @media (max-width: 380px) {
+            #sa-new-era .ne-header { gap: 6px; }
+            #sa-new-era .ne-brand { font-size: 13px; gap: 8px; }
+            #sa-new-era .ne-copy { padding: 21px 17px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #sa-new-era *, #sa-new-era *::before, #sa-new-era *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+
 </head>
-    <body>
-       <a href="#" id="labs-badge" class="labs-badge" aria-label="Salud Activa Labs" onclick="event.preventDefault();">
-            <span class="labs-badge-icon-wrap">
-                <span id="labs-badge-icon" class="material-symbols-outlined">science</span>
-            </span>
-            <span class="labs-badge-text">
-                <span class="labs-badge-brand">Salud Activa</span>
-                <span class="labs-badge-suffix">Labs</span>
-            </span>
-            <span class="labs-badge-live" title="En línea"></span>
-        </a>
-        <!-- HERO BANNER -->
-        <section class="hero-banner theme-salud-activa" id="Inicio">
-            
-            <!-- Blobs Dinámicos -->
-            <div id="hero-blob-1" class="hero-blob blob-sa-1"></div>
-            <div id="hero-blob-2" class="hero-blob blob-sa-2"></div>
-            <div id="hero-blob-3" class="hero-blob blob-sa-3"></div>
-
-            <div class="hero-container container">
-                
-                <div class="hero-text-content" id="hero-text-container">
-                    
-                    <div class="hero-badge" id="hero-badge">
-                        <span class="material-symbols-outlined text-[18px]" id="hero-badge-icon">ecg_heart</span>
-                        <span id="hero-badge-text">ECOSISTEMA</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        <span class="title-dark" id="hero-title-dark">Salud</span><br>
-                        <div class="title-gradient-wrapper">
-                            <span class="title-gradient" id="hero-title-gradient">Activa</span>
-                            <div id="hero-beta-badge" class="title-beta-badge">En desarrollo</div>
-                            <!-- Destello SVG decorativo -->
-                            <svg class="hero-sparkle" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="0" y="15" width="12" height="4" rx="2" fill="#3b82f6" transform="rotate(-30 0 15)"/>
-                                <rect x="15" y="18" width="12" height="4" rx="2" fill="#22c55e"/>
-                                <rect x="5" y="25" width="12" height="4" rx="2" fill="#d946ef" transform="rotate(30 5 25)"/>
-                            </svg>
-                        </div>
-                    </h1>
-
-                    <p class="hero-subtitle" id="hero-subtitle">
-                        Ecosistema Salud Activa
-                    </p>
-
-                    <!-- NUEVAS PÍLDORAS / OPCIONES -->
-                    <div class="hero-pills">
-                        <div class="hero-pill active-pill" onclick="changeHeroEcosystem('salud_activa')" id="pill-salud_activa">
-                            <span class="material-symbols-outlined">favorite</span> Salud Activa
-                        </div>
-                        <div class="hero-pill" onclick="changeHeroEcosystem('apuntes_uni')" id="pill-apuntes_uni">
-                            <span class="material-symbols-outlined">school</span> Apuntes Uni
-                        </div>
-                        <div class="hero-pill" onclick="changeHeroEcosystem('primeros_pasos')" id="pill-primeros_pasos">
-                            <span class="material-symbols-outlined">menu_book</span> Apuntes Uni, primeros pasos
-                        </div>
-                    </div>
-
-                    <div id="hero-sub-features-container" class="mt-8 w-full flex justify-center fade-content">
-                        <!-- El contenido de "Nutrición, Pasos..." se inyectará aquí vía JS -->
-                    </div>
-
-                    <div class="hero-brand-legend mt-6">
-                        <span class="text-sm font-medium opacity-70">Ecosistema Salud Activa <span class="font-bold text-blue-500 tracking-wide">| By Brayan Santos</span></span>
-                    </div>
-
+<body>
+    <!-- Aviso permanente de migración; el enlace funciona incluso sin JavaScript. -->
+    <dialog id="sa-new-era" open aria-modal="true" aria-labelledby="ne-title" aria-describedby="ne-description">
+        <div class="ne-shell">
+            <div class="ne-stars" aria-hidden="true"></div>
+            <header class="ne-header">
+                <div class="ne-brand">
+                    <span class="ne-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <div>Salud Activa <span>Lab</span></div>
                 </div>
-
-                <!-- Contenedor de Gráficos 3D Dinámicos -->
-                <div class="hero-graphics" id="hero-graphics-container">
-                    <!-- Se inyectan dinámicamente vía JavaScript -->
+                <div class="ne-status">Nuevo sitio</div>
+            </header>
+            <div class="ne-stage">
+                <div class="ne-visual" aria-hidden="true">
+                    <div class="ne-orbit"></div>
+                    <div class="ne-orbit ne-orbit--second"></div>
+                    <div class="ne-avatar">
+                        <span class="ne-avatar-fallback">✦</span>
+                        <img src="avatar_venus.png" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true">
+                    </div>
+                    <span class="ne-avatar-label">Venus</span>
+                </div>
+                <div class="ne-copy">
+                    <p class="ne-eyebrow">Una nueva etapa comienza</p>
+                    <h1 id="ne-title" class="ne-title">Salud Activa <span>New Era.</span></h1>
+                    <h2 class="ne-lead">Todo evoluciona. Nosotros también.</h2>
+                    <p id="ne-description" class="ne-message">¡Hola! Soy Venus. Nos hemos mudado a un nuevo espacio donde la ciencia, la tecnología, el aprendizaje y tu bienestar se encuentran.</p>
+                    <p class="ne-note">Esta página deja de estar en servicio. Te esperamos en nuestra nueva plataforma para seguir descubriendo Salud Activa, Apuntes Uni y Primeros Pasos.</p>
+                    <a class="ne-cta" id="ne-migrate-link" href="https://saludactivalab.app/" autofocus>Descubre la nueva experiencia <span class="ne-arrow" aria-hidden="true">→</span></a>
+                    <span class="ne-destination">Nuevo sitio oficial · saludactivalab.app</span>
                 </div>
             </div>
-            
-        </section>
-        <!-- Neural Expressive -->
-        <section class="Neural spa-section" data-section="neural" id="Neural" style="display: none;">
-            <!-- Contenedor a pantalla completa (w-full y h-screen), sin clases que lo limiten -->
-            <div class="w-full h-screen transition-colors duration-500">
-                
-                <!-- IFRAME expandido al 100% del ancho y alto -->
-                <iframe 
-                    src="neural_expressive.html" 
-                    class="w-full h-full border-none" 
-                    title="Neural Expressive Page"
-                    loading="lazy">
-                </iframe>
-                
-            </div>
-        </section>
-        <!-- Footer -->
-        <footer class="salud-footer">
-            <div class="salud-footer__content">
-                
-                <div class="salud-footer__brand">
-                    <div class="salud-footer__logo-container">
-                        <img src="salud_activa_app.ico" alt="Salud Activa Lab Logo" class="salud-logo-img">
-                        <div>
-                            <h2 class="salud-footer__title">Salud Activa <span class="text-purple-500 font-medium">Lab</span></h2>
-                            <p class="salud-footer__subtitle">Tu bienestar, en equilibrio</p>
-                        </div>
-                    </div>
-                    <p class="salud-footer__description">
-                        Ciencia, movimiento y hábitos saludables para una vida más activa y consciente.
-                    </p>
+            <footer class="ne-footer">
+                <strong>Potenciado por Ayuda Inteligente</strong>
+                <span class="ne-dot" aria-hidden="true"></span>
+                <span>Gracias por formar parte de nuestra historia.</span>
+            </footer>
+        </div>
+    </dialog>
+    <script id="sa-new-era-guard">
+        (function () {
+            const overlay = document.getElementById("sa-new-era");
+            const link = document.getElementById("ne-migrate-link");
+            // El HTML abierto es la alternativa para navegadores sin soporte de showModal.
+            // A diferencia de un diálogo ordinario, no admite Escape ni cierre al pulsar fuera.
+            overlay.addEventListener("cancel", function (event) { event.preventDefault(); });
+            function keepOpen() {
+                if (typeof overlay.showModal === "function") {
+                    try {
+                        if (overlay.matches(":modal")) return;
+                    } catch (_) {}
+                    try {
+                        overlay.removeAttribute("open");
+                        overlay.showModal();
+                    } catch (_) {
+                        overlay.setAttribute("open", "");
+                    }
+                } else {
+                    overlay.setAttribute("open", "");
+                }
+            }
+            keepOpen();
+            overlay.addEventListener("close", keepOpen);
+            // Refuerzo para la vista de respaldo y para navegación por teclado.
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                } else if (event.key === "Tab") {
+                    event.preventDefault();
+                    link.focus({ preventScroll: true });
+                }
+            }, true);
+        })();
+    </script>
+    <div id="sa-new-era-legacy" inert aria-hidden="true">
 
-                    <a href="#Neural" onclick="if(window.SPA) { SPA.navigateTo('neural'); return false; }" class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 text-white font-bold hover:scale-105 transition-transform duration-300 shadow-[0_4px_15px_rgba(168,85,247,0.4)]">
-                        <span class="material-symbols-outlined text-xl">rocket_launch</span>
-                        Conoce Neural Expressive
-                    </a>
-                </div>
+    <!-- Barra superior de bienvenida (conserva #labs-badge y #labs-badge-icon) -->
+    <header class="sa-topbar" id="sa-topbar">
+        <div class="sa-topbar__inner">
+            <a href="#Inicio" id="labs-badge" class="sa-brand" aria-label="Salud Activa Lab">
+                <span class="sa-brand__logo" aria-hidden="true">
+                    <span class="sa-dot-node"></span>
+                    <span class="sa-dot-node"></span>
+                    <span class="sa-dot-node"></span>
+                    <span class="sa-dot-node"></span>
+                    <span id="labs-badge-icon" class="material-symbols-outlined sr-only">science</span>
+                </span>
+                <span class="sa-brand__text">
+                    <strong>Salud Activa</strong> <span class="sa-brand__lab">Lab</span>
+                </span>
+            </a>
 
-                <div class="salud-footer__links">
-                    <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #a855f7;"></span> Navegación</h3>
-                    <ul>
-                        <li><a href="#Inicio">Inicio</a></li>
-                        <li><a href="#" onclick="abrirNosotros(event)">Nosotros</a></li>
-                        <li><a href="#" onclick="abrirServicios(event)">Servicios</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Contacto</a></li>
-                    </ul>
-                </div>
+            <nav class="sa-nav" aria-label="Navegación principal">
+                <a href="#Inicio" class="sa-nav__link is-active">Inicio</a>
 
-                <div class="salud-footer__links">
-                    <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #3b82f6;"></span> Recursos</h3>
-                    <ul>
-                        <li><a href="#">Guías de salud</a></li>
-                        <li><a href="#">Rutinas</a></li>
-                        <li><a href="#">Alimentación</a></li>
-                        <li><a href="#">Preguntas frecuentes</a></li>
-                        <a href="#" onclick="abrirTerminosInformativos(event)" class="text-sm text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors">Términos y condiciones</a>
-                    </ul>
-                </div>
-
-                <div class="salud-footer__social">
-                    <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #ec4899;"></span> Síguenos</h3>
-                    <div class="salud-social-icons">
-                        <a href="https://www.instagram.com/apuntes.uni/" target="_blank" class="salud-social-btn btn-ig"><i class="ri-instagram-fill"></i></a>
-                        <a href="#" target="_blank" class="salud-social-btn btn-x"><i class="ri-twitter-x-line"></i></a>
-                        <a href="#" onclick="abrirVideoFlotante(event)" class="salud-social-btn btn-yt"><i class="ri-youtube-fill"></i></a>
-                        <a href="https://www.tiktok.com/@brayan.santos.arr" target="_blank" class="salud-social-btn btn-tt"><i class="ri-tiktok-fill"></i></a>
-                        <a href="#" onclick="toggleDevCard(event)" class="salud-social-btn btn-dev" title="Perfil del Desarrollador">
-                            <i class="ri-user-smile-fill text-blue-500"></i>
+                <!-- Desplegable con accesos directos a las 3 plataformas -->
+                <div class="sa-nav__dropdown">
+                    <button type="button" class="sa-nav__link sa-nav__trigger" aria-expanded="false" aria-haspopup="true">
+                        Ecosistema
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+                    </button>
+                    <div class="sa-dropdown-panel" role="menu">
+                        <a href="#ecosistema-cards" role="menuitem" onclick="selectEcosystemAndScroll('salud_activa', event)">
+                            <span class="material-symbols-outlined text-emerald-400">ecg_heart</span>
+                            <div>
+                                <strong>Salud Activa</strong>
+                                <small>Nutrición, hábitos y bienestar</small>
+                            </div>
+                        </a>
+                        <a href="#ecosistema-cards" role="menuitem" onclick="selectEcosystemAndScroll('apuntes_uni', event)">
+                            <span class="material-symbols-outlined text-sky-400">school</span>
+                            <div>
+                                <strong>Apuntes Uni</strong>
+                                <small>Materiales por materia y flashcards</small>
+                            </div>
+                        </a>
+                        <a href="#ecosistema-cards" role="menuitem" onclick="selectEcosystemAndScroll('primeros_pasos', event)">
+                            <span class="material-symbols-outlined text-fuchsia-400">menu_book</span>
+                            <div>
+                                <strong>Apuntes Uni, primeros pasos</strong>
+                                <small>Guía de inicio y preparación</small>
+                            </div>
                         </a>
                     </div>
-                    <button class="salud-action-btn">
-                        <i class="ri-sparkling-fill text-purple-500"></i> Juntos por una vida más saludable
+                </div>
+
+                <a href="#modulos-ecosistema" class="sa-nav__link">Herramientas</a>
+                <a href="#bienestar-preview" class="sa-nav__link">Recursos</a>
+                <a href="#footer-contacto" class="sa-nav__link">Comunidad</a>
+            </nav>
+
+            <div class="sa-topbar__actions">
+                <button type="button" class="sa-icon-btn" aria-label="Notificaciones" id="btn-nav-notif">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="sa-notif-dot"></span>
+                </button>
+                <!-- Conecta este botón con tu modal/flujo de autenticación -->
+                <button type="button" class="sa-login-btn" id="btn-nav-login" style="display: none;">
+                    <span class="material-symbols-outlined text-[18px]">person</span>
+                    <span>Iniciar sesión</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER + ECOSISTEMA -->
+    <section class="hero-banner theme-salud-activa sa-hero-section" id="Inicio">
+        <!-- Blobs Dinámicos (conservados para script_bienvenida.js) -->
+        <div id="hero-blob-1" class="hero-blob blob-sa-1"></div>
+        <div id="hero-blob-2" class="hero-blob blob-sa-2"></div>
+        <div id="hero-blob-3" class="hero-blob blob-sa-3"></div>
+
+        <div class="hero-container sa-hero-shell">
+            <!-- 1. HERO EN 2 COLUMNAS -->
+            <div class="sa-hero-grid">
+                <!-- Columna izquierda: título, botones y selector de ecosistema -->
+                <div class="hero-text-content sa-hero-copy" id="hero-text-container">
+                    <div class="hero-badge sa-pill-badge" id="hero-badge">
+                        <span class="material-symbols-outlined text-[16px] text-emerald-400" id="hero-badge-icon">eco</span>
+                        <span id="hero-badge-text">Ecosistema integral</span>
+                    </div>
+
+                    <h1 class="hero-title sa-hero-title">
+                        <span class="title-dark" id="hero-title-dark">Salud</span><br>
+                        <span class="title-gradient-wrapper sa-title-line">
+                            <span class="title-gradient sa-title-gradient" id="hero-title-gradient">Activa</span>
+                            <span class="sa-title-lab">Lab</span>
+                            <span id="hero-beta-badge" class="title-beta-badge sa-beta-chip">En desarrollo</span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-subtitle sa-hero-subtitle" id="hero-subtitle">
+                        Ciencia, tecnología y hábitos saludables para una vida más activa, consciente y en equilibrio.
+                    </p>
+
+                    <div class="sa-cta-row">
+                        <a href="#ecosistema-cards" class="sa-btn-primary">
+                            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                            Comienza ahora
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </a>
+                        <button type="button" class="sa-btn-ghost" onclick="abrirVideoFlotante(event)">
+                            <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                            Ver recorrido
+                        </button>
+                    </div>
+
+                    <!-- Selector dinámico original (conserva IDs y onclick) -->
+                    <div class="hero-pills sa-switcher-pills" role="tablist" aria-label="Cambiar vista del ecosistema">
+                        <button type="button" class="hero-pill active-pill" onclick="changeHeroEcosystem('salud_activa')" id="pill-salud_activa" role="tab" aria-selected="true">
+                            <span class="material-symbols-outlined">favorite</span>
+                            <span>Salud Activa</span>
+                        </button>
+                        <button type="button" class="hero-pill" onclick="changeHeroEcosystem('apuntes_uni')" id="pill-apuntes_uni" role="tab" aria-selected="false">
+                            <span class="material-symbols-outlined">school</span>
+                            <span>Apuntes Uni</span>
+                        </button>
+                        <button type="button" class="hero-pill" onclick="changeHeroEcosystem('primeros_pasos')" id="pill-primeros_pasos" role="tab" aria-selected="false">
+                            <span class="material-symbols-outlined">menu_book</span>
+                            <span>Primeros pasos</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-brand-legend sa-hero-legend">
+                        <span>Ecosistema Salud Activa <strong class="text-sky-400">| By Brayan Santos</strong></span>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: órbita de cristal + contenedor dinámico de gráficos 3D -->
+                <div class="sa-hero-visual">
+                    <div class="sa-orbit-backdrop" aria-hidden="true">
+                        <span class="sa-orbit-ring sa-ring-1"></span>
+                        <span class="sa-orbit-ring sa-ring-2"></span>
+                    </div>
+
+                    <!-- Badges flotantes tipo cristal -->
+                    <div class="sa-float-chip sa-chip-run" aria-hidden="true">
+                        <span class="material-symbols-outlined">directions_run</span>
+                    </div>
+                    <div class="sa-float-chip sa-chip-zen" aria-hidden="true">
+                        <span class="material-symbols-outlined">spa</span>
+                    </div>
+                    <div class="sa-float-chip sa-chip-food" aria-hidden="true">
+                        <span class="material-symbols-outlined">restaurant</span>
+                    </div>
+
+                    <!-- Contenedor de Gráficos 3D Dinámicos (script_bienvenida.js inyecta aquí) -->
+                    <div class="hero-graphics sa-graphics-stage" id="hero-graphics-container">
+                        <!-- Imagen central (más grande, al frente) -->
+                        <div class="hero-img-wrapper img-brain float-anim-1">
+                            <img src="corazon_oscuro.png" alt="Salud Activa" class="hero-3d-asset">
+                        </div>
+
+                        <!-- Imagen izquierda -->
+                        <div class="hero-img-wrapper img-heart float-anim-2">
+                            <img src="cerebro_oscuro.png" alt="Bienestar y hábitos" class="hero-3d-asset">
+                        </div>
+
+                        <!-- Imagen derecha -->
+                        <div class="hero-img-wrapper img-avocado float-anim-3">
+                            <img src="tarjeta_agua_oscuro.png" alt="Nutrición" class="hero-3d-asset">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TIRA DE 4 PILARES -->
+            <div class="sa-pillars-strip" aria-label="Pilares de Salud Activa Lab">
+                <div class="sa-pillar-item">
+                    <span class="material-symbols-outlined">monitor_heart</span>
+                    <div>
+                        <h3>Salud integral</h3>
+                        <p>Cuerpo y mente</p>
+                    </div>
+                </div>
+                <div class="sa-pillar-item">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <div>
+                        <h3>Aprendizaje</h3>
+                        <p>Apuntes y recursos</p>
+                    </div>
+                </div>
+                <div class="sa-pillar-item">
+                    <span class="material-symbols-outlined">equalizer</span>
+                    <div>
+                        <h3>Seguimiento</h3>
+                        <p>Hábitos y progreso</p>
+                    </div>
+                </div>
+                <div class="sa-pillar-item">
+                    <span class="material-symbols-outlined">groups</span>
+                    <div>
+                        <h3>Comunidad</h3>
+                        <p>Comparte y crece</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ACCESOS DIRECTOS PRINCIPALES (las 3 páginas clave) -->
+            <div class="sa-ecosystem-block" id="ecosistema-cards">
+                <div class="sa-section-label">
+                    <span class="material-symbols-outlined text-[16px]">hub</span>
+                    Accesos directos al ecosistema
+                </div>
+
+                <div class="sa-eco-grid">
+                    <!-- Reemplaza href="#" con la ruta real de cada página cuando la enlaces -->
+                    <a href="https://fittme-4b869.web.app/" class="sa-eco-card sa-card-green" onclick="changeHeroEcosystem('salud_activa')">
+                        <div class="sa-eco-card__top">
+                            <span class="sa-eco-icon"><span class="material-symbols-outlined">ecg_heart</span></span>
+                            <span class="sa-eco-tag">Plataforma de bienestar</span>
+                        </div>
+                        <h3>Salud Activa</h3>
+                        <p>Nutrición, hábitos, seguimiento y herramientas para tu salud integral.</p>
+                        <div class="sa-eco-card__footer">
+                            <span class="sa-eco-cta">Acceder</span>
+                            <span class="sa-circle-arrow"><span class="material-symbols-outlined">arrow_forward</span></span>
+                        </div>
+                    </a>
+
+                    <a href="bienvenida.html" class="sa-eco-card sa-card-blue" onclick="changeHeroEcosystem('bienvenida.html')">
+                        <div class="sa-eco-card__top">
+                            <span class="sa-eco-icon"><span class="material-symbols-outlined">layers</span></span>
+                            <span class="sa-eco-tag">Plataforma académica</span>
+                        </div>
+                        <h3>Apuntes Uni</h3>
+                        <p>Resúmenes, flashcards y materiales interactivos organizados por materia.</p>
+                        <div class="sa-eco-card__footer">
+                            <span class="sa-eco-cta">Acceder</span>
+                            <span class="sa-circle-arrow"><span class="material-symbols-outlined">arrow_forward</span></span>
+                        </div>
+                    </a>
+
+                    <div class="sa-eco-card sa-card-magenta">
+                        <div class="sa-eco-card__top">
+                            <span class="sa-eco-icon"><span class="material-symbols-outlined">rocket_launch</span></span>
+                            <span class="sa-eco-tag">UNAM 2027 · Invitado o Premium</span>
+                        </div>
+                        <h3>Apuntes Uni, primeros pasos</h3>
+                        <p>Explora gratis la convocatoria UNAM 2027, comparador de carreras y recursos demo, o entra al simulador completo.</p>
+                        <div class="sa-eco-card__footer" style="flex-wrap:wrap; gap:10px;">
+                            <a href="primeros_pasos_publico.html" class="sa-eco-cta" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                                <span class="material-symbols-outlined" style="font-size:17px;">explore</span>
+                                Explorar como invitado
+                            </a>
+                            <a href="primeros_pasos.html" class="sa-eco-cta" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; opacity:0.9;" title="Acceso premium con cuenta">
+                                Acceso alumnos
+                                <span class="sa-circle-arrow"><span class="material-symbols-outlined">arrow_forward</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. BLOQUE INFERIOR "Tu bienestar, en equilibrio" + CARRUSEL DE PROGRESO -->
+            <div class="sa-showcase" id="bienestar-preview">
+                <div class="sa-showcase__copy">
+                    <div class="sa-pill-badge">
+                        <span class="material-symbols-outlined text-[15px] text-amber-300">wb_sunny</span>
+                        <span>Todo en un solo lugar</span>
+                    </div>
+                    <h2>Tu bienestar,<br>en equilibrio</h2>
+                    <p>Herramientas integradas para cuidar tu salud física, mental y académica, con un diseño simple, moderno y funcional.</p>
+                </div>
+
+                <div class="sa-carousel-wrap">
+                    <button type="button" class="sa-carousel-btn" id="sa-prev-slide" aria-label="Diapositiva anterior">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+
+                    <div class="sa-carousel-stage">
+                        <div class="sa-organic-aura" aria-hidden="true"></div>
+
+                        <!-- Slide 1: Mi progreso -->
+                        <article class="sa-glass-panel is-active" data-slide="0">
+                            <div class="sa-progress-bars-col">
+                                <div class="sa-panel-title">
+                                    <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+                                    <span>Mi progreso</span>
+                                </div>
+                                <div class="sa-bar-chart" aria-label="Progreso semanal">
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 36%"></span><small>Lun</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 62%"></span><small>Mar</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 52%"></span><small>Mié</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 50%"></span><small>Jue</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 74%"></span><small>Vie</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 52%"></span><small>Sáb</small></div>
+                                    <div class="sa-bar-item"><span class="sa-bar" style="--h: 88%"></span><small>Dom</small></div>
+                                </div>
+                            </div>
+                            <div class="sa-metrics-col">
+                                <div class="sa-metric-row">
+                                    <span class="sa-metric-icon"><span class="material-symbols-outlined">bedtime</span></span>
+                                    <div><small>Sueño</small><strong>7 h 20 min</strong></div>
+                                </div>
+                                <div class="sa-metric-row">
+                                    <span class="sa-metric-icon"><span class="material-symbols-outlined">directions_walk</span></span>
+                                    <div><small>Pasos</small><strong>21,340</strong></div>
+                                </div>
+                                <div class="sa-metric-row">
+                                    <span class="sa-metric-icon"><span class="material-symbols-outlined">favorite</span></span>
+                                    <div><small>Estrés</small><strong>Bajo</strong></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 2: Apuntes Uni -->
+                        <article class="sa-glass-panel" data-slide="1">
+                            <div class="sa-panel-single">
+                                <div class="sa-panel-title">
+                                    <span class="material-symbols-outlined text-sky-400">school</span>
+                                    <span>Apuntes Uni</span>
+                                </div>
+                                <h3>Estudia con recursos interactivos</h3>
+                                <p>Accede a guías visuales, tarjetas de repaso y contenidos organizados por materia en un entorno pensado para retener mejor.</p>
+                            </div>
+                        </article>
+
+                        <!-- Slide 3: Primeros pasos -->
+                        <article class="sa-glass-panel" data-slide="2">
+                            <div class="sa-panel-single">
+                                <div class="sa-panel-title">
+                                    <span class="material-symbols-outlined text-fuchsia-400">menu_book</span>
+                                    <span>Apuntes Uni, primeros pasos</span>
+                                </div>
+                                <h3>Empieza desde lo esencial</h3>
+                                <p>Una ruta clara y gradual para dominar los temas fundamentales desde tu primer día dentro del ecosistema.</p>
+                            </div>
+                        </article>
+
+                        <div class="sa-carousel-dots" role="tablist" aria-label="Indicadores del carrusel">
+                            <button type="button" class="sa-dot is-active" data-goto="0" aria-label="Ver progreso"></button>
+                            <button type="button" class="sa-dot" data-goto="1" aria-label="Ver Apuntes Uni"></button>
+                            <button type="button" class="sa-dot" data-goto="2" aria-label="Ver Primeros pasos"></button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="sa-carousel-btn" id="sa-next-slide" aria-label="Siguiente diapositiva">
+                        <span class="material-symbols-outlined">chevron_right</span>
                     </button>
                 </div>
             </div>
-
-            <div class="salud-footer__bottom">
-                <span class="salud-copyright">© 2025 Salud Activa Lab. Todos los derechos reservados.</span>
-                <span class="salud-made-with"><i class="ri-heart-line text-slate-500"></i> Hecho con salud, para ti</span>
-            </div>
-        </footer>
-
-        <!-- Chatbot Bubble -->
-        <div id="chatbot-bubble" class="chatbot-bubble" onclick="toggleChatbot()">
-            <!-- Contenedor para la animación Lottie -->
-            <div id="lottie-chatbot-icon" class="lottie-chat-icon"></div>
         </div>
-        <!-- Chatbot Window -->
-        <div id="chatbot-window" class="chatbot-window">
-            <div class="chat-header">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-white">smart_toy</span>
-                    <span class="text-white font-bold tracking-wide">Asistente Virtual</span>
+    </section>
+
+    <!-- Neural Expressive -->
+    <section class="Neural spa-section" data-section="neural" id="Neural" style="display: none;">
+        <div class="w-full h-screen transition-colors duration-500">
+            <iframe
+                src="neural_expressive.html"
+                class="w-full h-full border-none"
+                title="Neural Expressive Page"
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="salud-footer" id="footer-contacto">
+        <div class="salud-footer__content">
+            <div class="salud-footer__brand">
+                <div class="salud-footer__logo-container">
+                    <img src="salud_activa_app.ico" alt="Salud Activa Lab Logo" class="salud-logo-img">
+                    <div>
+                        <h2 class="salud-footer__title">Salud Activa <span class="text-purple-500 font-medium">Lab</span></h2>
+                        <p class="salud-footer__subtitle">Tu bienestar, en equilibrio</p>
+                    </div>
                 </div>
-                <button onclick="toggleChatbot()" class="text-white hover:rotate-90 transition-transform">
-                    <span class="material-symbols-outlined">close</span>
+                <p class="salud-footer__description">
+                    Ciencia, movimiento y hábitos saludables para una vida más activa y consciente.
+                </p>
+
+                <a href="#Neural" onclick="if(window.SPA) { SPA.navigateTo('neural'); return false; }" class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 text-white font-bold hover:scale-105 transition-transform duration-300 shadow-[0_4px_15px_rgba(168,85,247,0.4)]">
+                    <span class="material-symbols-outlined text-xl">rocket_launch</span>
+                    Conoce Neural Expressive
+                </a>
+            </div>
+
+            <div class="salud-footer__links">
+                <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #a855f7;"></span> Navegación</h3>
+                <ul>
+                    <li><a href="#Inicio">Inicio</a></li>
+                    <li><a href="#" onclick="abrirNosotros(event)">Nosotros</a></li>
+                    <li><a href="#" onclick="abrirServicios(event)">Servicios</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="salud-footer__links">
+                <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #3b82f6;"></span> Recursos</h3>
+                <ul>
+                    <li><a href="#">Guías de salud</a></li>
+                    <li><a href="#">Rutinas</a></li>
+                    <li><a href="#">Alimentación</a></li>
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                    <li><a href="#" onclick="abrirTerminosInformativos(event)" class="text-sm text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors">Términos y condiciones</a></li>
+                </ul>
+            </div>
+
+            <div class="salud-footer__social">
+                <h3 class="salud-footer__heading"><span class="salud-dot" style="background: #ec4899;"></span> Síguenos</h3>
+                <div class="salud-social-icons">
+                    <a href="https://www.instagram.com/apuntes.uni/" target="_blank" class="salud-social-btn btn-ig"><i class="ri-instagram-fill"></i></a>
+                    <a href="#" target="_blank" class="salud-social-btn btn-x"><i class="ri-twitter-x-line"></i></a>
+                    <a href="#" onclick="abrirVideoFlotante(event)" class="salud-social-btn btn-yt"><i class="ri-youtube-fill"></i></a>
+                    <a href="https://www.tiktok.com/@brayan.santos.arr" target="_blank" class="salud-social-btn btn-tt"><i class="ri-tiktok-fill"></i></a>
+                    <a href="#" onclick="toggleDevCard(event)" class="salud-social-btn btn-dev" title="Perfil del Desarrollador">
+                        <i class="ri-user-smile-fill text-blue-500"></i>
+                    </a>
+                </div>
+                <button class="salud-action-btn">
+                    <i class="ri-sparkling-fill text-purple-500"></i> Juntos por una vida más saludable
                 </button>
             </div>
-            
-            <div id="chat-messages" class="chat-messages">
-                <div class="message bot-message">
-                    ¡Hola! 👋 Soy el asistente de Salud Activa. ¿En qué te puedo ayudar hoy?
-                </div>
-                
-                <div id="chat-options" class="chat-options">
-                    <button class="chat-option-btn" onclick="handleChatOption('secciones')">¿Qué hace cada sección?</button>
-                    <button class="chat-option-btn" onclick="handleChatOption('actualizaciones')">Últimas actualizaciones</button>
-                    <button class="chat-option-btn" onclick="handleChatOption('desarrollo')">Funciones en desarrollo</button>
+        </div>
+
+        <div class="salud-footer__bottom">
+            <span class="salud-copyright">© 2026 Salud Activa Lab. Todos los derechos reservados.</span>
+            <span class="salud-made-with"><i class="ri-heart-line text-slate-500"></i> Hecho con salud, para ti</span>
+        </div>
+    </footer>
+
+    <!-- Venus: guía del ecosistema (respuestas predefinidas) -->
+    <button type="button" id="chatbot-bubble" class="sa-venus-launch" onclick="toggleChatbot()" aria-label="Abrir Venus" aria-expanded="false" aria-controls="chatbot-window">
+        <span class="sa-venus-avatar"><img src="avatar_venus.png" alt="" onerror="this.hidden=true"><span class="sa-venus-fallback material-symbols-outlined" aria-hidden="true">auto_awesome</span></span>
+        <span class="sa-venus-launch-label">Venus</span>
+    </button>
+    <section id="chatbot-window" class="sa-venus-overlay" role="dialog" aria-modal="true" aria-labelledby="sa-venus-title" hidden>
+        <div class="sa-venus-shell">
+            <header class="sa-venus-header">
+                <div class="sa-venus-brand"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><div><strong id="sa-venus-title">Venus</strong><small>Tu guía en Salud Activa Lab</small></div></div>
+                <button type="button" class="sa-venus-close" onclick="toggleChatbot()" aria-label="Cerrar Venus"><span class="material-symbols-outlined">close</span></button>
+            </header>
+            <div id="sa-venus-menu" class="sa-venus-menu">
+                <div class="sa-venus-greeting"><h2>¡Hola! Soy Venus.</h2><p>¿Qué te gustaría explorar hoy?</p></div>
+                <div class="sa-venus-orbit">
+                    <div class="sa-venus-ring" aria-hidden="true"></div>
+                    <div class="sa-venus-portrait"><span class="sa-venus-avatar"><img src="avatar_venus.png" alt="Venus" onerror="this.hidden=true"><span class="sa-venus-fallback material-symbols-outlined" aria-hidden="true">auto_awesome</span></span></div>
+                    <div id="chat-options" class="sa-venus-options">
+                        <button type="button" class="sa-venus-chip" onclick="handleChatOption('secciones')"><span class="material-symbols-outlined">explore</span>Explorar el ecosistema</button>
+                        <button type="button" class="sa-venus-chip" onclick="handleChatOption('actualizaciones')"><span class="material-symbols-outlined">new_releases</span>Últimas actualizaciones</button>
+                        <button type="button" class="sa-venus-chip" onclick="handleChatOption('desarrollo')"><span class="material-symbols-outlined">construction</span>Funciones en desarrollo</button>
+                        <button type="button" class="sa-venus-chip" onclick="handleChatOption('bienestar')"><span class="material-symbols-outlined">spa</span>Mi espacio de bienestar</button>
+                        <button type="button" class="sa-venus-chip" onclick="handleChatOption('nosotros')"><span class="material-symbols-outlined">favorite</span>Conoce Salud Activa Lab</button>
+                    </div>
                 </div>
             </div>
+            <div id="sa-venus-working" class="sa-venus-working" hidden role="status">
+                <span class="sa-venus-avatar"><img src="avatar_venus.png" alt="" onerror="this.hidden=true"><span class="sa-venus-fallback material-symbols-outlined" aria-hidden="true">auto_awesome</span><video id="sa-venus-video" muted playsinline preload="none" aria-hidden="true"></video></span>
+                <p>Dame un momento, estoy trabajando<span class="sa-venus-dots" aria-hidden="true">…</span></p>
+            </div>
+            <div id="sa-venus-result" class="sa-venus-result" hidden>
+                <button type="button" class="sa-venus-back" onclick="resetVenusGuide()"><span class="material-symbols-outlined">arrow_back</span> Volver al menú</button>
+                <div id="chat-messages" class="sa-venus-messages" aria-live="polite"></div>
+            </div>
+            <footer class="sa-venus-signature"><span class="sa-venus-powered-orb"></span> Potenciado por Ayuda Inteligente</footer>
         </div>
-        <!-- Script Principal -->
-        <script src="cargar_modales.js"></script>
-        <script src="script_bienvenida.js"></script>
-        <script src="lazy_loader.js"></script>
-    </body>
+    </section>
+
+    <!-- Script Principal -->
+    <script src="cargar_modales.js"></script>
+    <script src="script_bienvenida.js"></script>
+    <script src="js/venus_customizer.js" defer></script>
+    <script src="lazy_loader.js"></script>
+
+    <!-- Lógica ligera de la nueva vista de bienvenida -->
+    <!-- Lógica de la vista de bienvenida y cambio dinámico de títulos -->
+    <script>
+        const ECOSYSTEM_CONFIG = {
+            salud_activa: {
+                themeClass: 'theme-salud-activa',
+                titleDark: 'Salud',
+                titleGradient: 'Activa',
+                showLab: true,
+                betaText: 'En desarrollo',
+                badgeIcon: 'eco',
+                badgeText: 'Ecosistema integral',
+                subtitle: 'Ciencia, tecnología y hábitos saludables para una vida más activa, consciente y en equilibrio.'
+            },
+            apuntes_uni: {
+                themeClass: 'theme-apuntes-uni',
+                titleDark: 'Apuntes',
+                titleGradient: 'Uni',
+                showLab: false,
+                betaText: 'Beta',
+                badgeIcon: 'school',
+                badgeText: 'Plataforma académica',
+                subtitle: 'Resúmenes, flashcards y materiales interactivos organizados por materia.'
+            },
+            primeros_pasos: {
+                themeClass: 'theme-primeros-pasos',
+                titleDark: 'Apuntes Uni,',
+                titleGradient: 'primeros pasos',
+                showLab: false,
+                betaText: 'En desarrollo',
+                badgeIcon: 'menu_book',
+                badgeText: 'Guía de inducción',
+                subtitle: 'Ruta guiada, conceptos base y preparación inicial para comenzar sin perderte.'
+            }
+        };
+
+        // Guardamos referencia a la función original de script_bienvenida.js (si existe)
+        const _originalChangeHero = window.changeHeroEcosystem;
+
+        window.changeHeroEcosystem = function (id) {
+            const config = ECOSYSTEM_CONFIG[id];
+            if (!config) return;
+
+            // 1. Ejecuta primero la lógica original (gráficos 3D y blobs) protegida contra errores
+            if (typeof _originalChangeHero === 'function') {
+                try {
+                    _originalChangeHero(id);
+                } catch (err) {
+                    console.warn('Error en script_bienvenida.js (se continúa con el cambio de textos):', err);
+                }
+            }
+
+            // 2. Cambia la clase de tema en #Inicio (cambia los colores de .title-beta-badge en CSS)
+            const heroSection = document.getElementById('Inicio');
+            if (heroSection) {
+                heroSection.classList.remove('theme-salud-activa', 'theme-apuntes-uni', 'theme-primeros-pasos');
+                heroSection.classList.add(config.themeClass);
+            }
+
+            // 3. Actualiza el título principal (.hero-title.sa-hero-title)
+            const titleDark = document.getElementById('hero-title-dark');
+            const titleGradient = document.getElementById('hero-title-gradient');
+            const titleLab = document.querySelector('.sa-title-lab');
+            const betaBadge = document.getElementById('hero-beta-badge');
+
+            if (titleDark) titleDark.textContent = config.titleDark;
+            if (titleGradient) titleGradient.textContent = config.titleGradient;
+            if (titleLab) titleLab.style.display = config.showLab ? '' : 'none';
+
+            // 4. Actualiza la etiqueta Beta / En desarrollo (si dejas betaText: '' se oculta)
+            if (betaBadge) {
+                betaBadge.textContent = config.betaText;
+                betaBadge.style.display = config.betaText ? 'inline-flex' : 'none';
+            }
+
+            // 5. (Opcional) Actualiza insignia superior y subtítulo
+            const badgeIcon = document.getElementById('hero-badge-icon');
+            const badgeText = document.getElementById('hero-badge-text');
+            const subtitle = document.getElementById('hero-subtitle');
+
+            if (badgeIcon && config.badgeIcon) badgeIcon.textContent = config.badgeIcon;
+            if (badgeText && config.badgeText) badgeText.textContent = config.badgeText;
+            if (subtitle && config.subtitle) subtitle.textContent = config.subtitle;
+
+            // 6. Actualiza estado visual (.active-pill) y accesibilidad (aria-selected)
+            document.querySelectorAll('.sa-switcher-pills .hero-pill').forEach(btn => {
+                const isActive = btn.id === `pill-${id}`;
+                btn.classList.toggle('active-pill', isActive);
+                btn.setAttribute('aria-selected', String(isActive));
+            });
+
+            // 7. Dispara de nuevo la animación .fade-content definida en tu CSS
+            const titleEl = document.querySelector('.hero-title.sa-hero-title');
+            if (titleEl) {
+                titleEl.classList.remove('fade-content');
+                void titleEl.offsetWidth;
+                titleEl.classList.add('fade-content');
+            }
+        };
+
+        function selectEcosystemAndScroll(id, event) {
+            if (event) event.preventDefault();
+            window.changeHeroEcosystem(id);
+            const target = document.getElementById('Inicio');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+            document.querySelectorAll('.sa-nav__dropdown.is-open').forEach(el => {
+                el.classList.remove('is-open');
+                const btn = el.querySelector('.sa-nav__trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dropdown del navbar
+            const dropdown = document.querySelector('.sa-nav__dropdown');
+            const trigger = dropdown?.querySelector('.sa-nav__trigger');
+            if (dropdown && trigger) {
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = dropdown.classList.toggle('is-open');
+                    trigger.setAttribute('aria-expanded', String(open));
+                });
+                document.addEventListener('click', () => {
+                    dropdown.classList.remove('is-open');
+                    trigger.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            // Botón de tema (compatible con body.dark-mode)
+            const themeBtn = document.getElementById('btn-nav-theme');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    const isDark = document.body.classList.toggle('dark-mode');
+                    const icon = themeBtn.querySelector('.material-symbols-outlined');
+                    if (icon) icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+                });
+            }
+
+            // Carrusel inferior ("Tu bienestar, en equilibrio")
+            const slides = Array.from(document.querySelectorAll('.sa-glass-panel[data-slide]'));
+            const dots = Array.from(document.querySelectorAll('.sa-dot[data-goto]'));
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
+                dots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlide));
+            }
+
+            document.getElementById('sa-prev-slide')?.addEventListener('click', () => showSlide(currentSlide - 1));
+            document.getElementById('sa-next-slide')?.addEventListener('click', () => showSlide(currentSlide + 1));
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => showSlide(Number(dot.dataset.goto)));
+            });
+        });
+    </script>
+    </div>
+</body>
 </html>
